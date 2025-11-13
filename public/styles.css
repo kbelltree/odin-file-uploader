@@ -430,15 +430,6 @@ footer {
   stroke: var(--base-color);
 }
 
-/* .dashboardMain .dashboardFilesListFrame > img,
-.dashboardMain .dashboardFilesListFrame > embed {
-  display: block;
-}
-
-.dashboardMain .dashboardFilesListFrame > embed {
-  pointer-events: none;
-} */
-
 .dashboardMain .dashboardFilesListTitle {
   min-width: 0; /* for the descendant h3 ellipsis effect   */
 }
@@ -672,9 +663,6 @@ footer {
   height: 100%;
   stroke: var(--base-color);
 }
-/* .fileDetailsFileFrame {
-  min-height: 0;
-} */
 
 .fileDetailsGroup {
   margin: 0 auto;
