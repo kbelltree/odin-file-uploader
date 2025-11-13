@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('partials/htmlHead', {pageTitle: action === 'create' ? 'Create Folder' : 'Edit Folder Name' }) %>
+  <body>
+    <%- include('partials/header') %>
+    <main class="container fileManagerFormContainer">
+      <div class="fileManagerFormHeadingGroup">
+        <h2>
+          <%= action === 'create' ? 'Create New Folder' : 'Edit Folder Name' %>
+        </h2>
+        <a href="/dashboard" aria-label="Go back to Dashboard">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-circle-x-icon lucide-circle-x"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <path d="m15 9-6 6" />
+            <path d="m9 9 6 6" />
+            <title>Go to dashboard</title>
+          </svg>
+        </a>
+      </div>
+      <p class="fileManagerFormMessage"><%= message %></p>
+<% if (action === 'create') { %>
+ <form class="formContainer fileManagerFormSpacer" action="/folder/add-folder" method="POST">
+ <% } else { %>
+      <form class="formContainer fileManagerFormSpacer" action="/folder/update-name/<%= folderId %>?_method=PUT" method="POST">
+<% } %>
+        <div class="inputGroup">
+          <label for="name">Folder Name</label>
+          <input
+            type="text"
+            id="name"
+            name="folderName"
+            minlength="1"
+            autocapitalize="off"
+            autocorrect="off"
+            value="<%= inputValues ? inputValues : '' %>"
+          />
+        </div>
+        <button class="btnMain btnDark"><%= action === 'create' ? 'Create' : 'Update' %></button>
+      </form>
+      
+    </main>
+  </body>
+</html>

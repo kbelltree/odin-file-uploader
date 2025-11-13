@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id        String   @id
+  sid       String   @unique
+  data      String
+  expiresAt DateTime
+}
+
+model User {
+  id       Int      @id @default(autoincrement())
+  username String   @unique @db.VarChar(15)
+  password String
+  File     File[]
+  Folder   Folder[]
+}
+
+model File {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  originalName String   @db.VarChar(255)
+  fileSize     Int
+  uploadedAt   DateTime @default(now())
+  ownerId      Int
+  folderId     String?  @db.Uuid
+  storedName   String?  @db.VarChar(255) // [dev only] for uploads
+  mimeType     String
+  deleted      Boolean  @default(false)
+  cloudId      String?  @db.VarChar(255) // [prod only] for deleting file
+  cloudUrl     String?  @db.VarChar(255) // [prod only] for fetching URL to display
+  cloudVersion Int? // [prod only] for creating download URL
+  folder       Folder?  @relation(fields: [folderId], references: [id], onDelete: Cascade)
+  owner        User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+}
+
+model Folder {
+  id            String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  folderName    String  @db.VarChar(255)
+  folderOwnerId Int
+  deleted       Boolean @default(false)
+  File          File[]
+  folderOwner   User    @relation(fields: [folderOwnerId], references: [id])
+}

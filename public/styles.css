@@ -1,0 +1,823 @@
+/* open-sans-regular - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 400;
+  src: url('/fonts/open-sans-v44-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* open-sans-500 - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 500;
+  src: url('/fonts/open-sans-v44-latin-500.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+/* nunito-700 - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 700;
+  src: url('/fonts/nunito-v32-latin-700.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+:root {
+  --main-color: #272643;
+  --main-color-light: #d4d4d9;
+  --secondary-color: #2c698c;
+  --base-color: rgba(44, 105, 140, 0.3);
+  --base-color-lighter: rgba(44, 105, 140, 0.15);
+  --base-color-lightest: rgba(44, 105, 140, 0.05);
+  --text-muted-color: #424656;
+  --accent-color: #bae8e8;
+  --accent-color-light: #ddf4f4;
+  --alert-color: #723800;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font: inherit;
+
+  /* iOS default reset */
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 400;
+  color: var(--main-color);
+  height: 100%;
+}
+
+h1,
+h2 {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  color: var(--text-muted-color);
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+h3 {
+  font-weight: 500;
+}
+
+b {
+  font-weight: 500;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  padding: 0.25em;
+  cursor: pointer;
+}
+
+ul {
+  list-style-type: none;
+}
+
+img {
+  width: 100%;
+  object-fit: cover;
+}
+
+object {
+  aspect-ratio: 8.5 / 11;
+  width: 100%;
+  max-height: 50%;
+  display: block;
+  background-color: var(--base-color-lightest);
+}
+
+/* iOS default reset*/
+select,
+option {
+  color: var(--main-color);
+  font: inherit;
+  background-color: white;
+}
+
+select {
+  border: solid 2px var(--base-color-lighter);
+  background-color: white;
+  appearance: none;
+  padding-left: 0.25em;
+  cursor: pointer;
+  padding: 0.25em 0.5em;
+  border-radius: 5px;
+  font-size: 0.875rem;
+}
+
+svg {
+  display: block;
+
+  /* iOS default reset  */
+  stroke: var(--text-muted-color);
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  background: none;
+  /* iOS default reset */
+  color: inherit;
+}
+
+/* iOS default reset */
+button:visited,
+a:visited {
+  color: inherit;
+}
+
+button:focus,
+button:active,
+a:focus,
+a:active {
+  transform: scale(0.95);
+}
+
+.btnDark {
+  color: white;
+  background-color: var(--secondary-color);
+  display: block;
+  padding: 0.5em 0.75em;
+  border-radius: 25px;
+}
+
+.btnLight {
+  color: var(--secondary-color);
+  background-color: white;
+  border: solid 2px var(--secondary-color);
+  padding: 0.5em 0.75em;
+  border-radius: 25px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btnDark:hover,
+  .btnDark:active {
+    opacity: 0.7;
+    transition: 0.3s;
+  }
+
+  .btnLight:hover,
+  .btnDark:active {
+    transition: 0.3s;
+  }
+}
+
+input {
+  border-radius: 8px;
+  font-size: 1rem;
+  padding: 0.5em;
+  border: solid 2px var(--base-color);
+}
+
+label {
+  margin-bottom: 0.25em;
+}
+
+input[type='checkbox'] {
+  width: 1.75em;
+  height: 1.75em;
+  accent-color: var(--secondary-color);
+}
+
+header {
+  border-bottom: 1px solid var(--base-color);
+  padding-bottom: 1.5em;
+  background-color: white;
+  position: fixed;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  padding: 1em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+footer {
+  font-size: 0.75rem;
+  padding-top: 5em;
+  padding-bottom: 1.5em;
+  text-align: center;
+}
+
+.container {
+  min-width: 300px;
+  width: 80%;
+  margin: 0 auto;
+}
+
+.formContainer {
+  padding-top: 3em;
+  width: 80%;
+  margin: 0 auto;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.inputGroup label,
+.inputGroup p {
+  font-size: 0.825rem;
+}
+
+.inputGroup label {
+  font-weight: 500;
+}
+
+.inputGroup p {
+  margin-left: 0.75em;
+  color: var(--text-muted-color);
+}
+
+.inputGroup + .inputGroup {
+  padding-top: 0.5em;
+}
+
+.linkSignUpContainer {
+  text-align: center;
+}
+
+.btnMain,
+.btnSecondary {
+  margin: 1.5em auto;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.btnSecondary {
+  display: inline-block;
+  padding: 0.375em 0.75em;
+  border: solid 2px var(--secondary-color);
+  color: var(--secondary-color);
+  border-radius: 25px;
+}
+
+.decorativeSvgContainer {
+  margin: 2em 0;
+}
+
+.decorativeSvg {
+  width: 65%;
+  height: auto;
+  display: block;
+  margin: auto;
+}
+
+/* header */
+.headerGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  align-items: center;
+}
+
+.headerGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  align-items: center;
+}
+
+.headerBtn {
+  font-size: 0.825em;
+}
+
+/* dashboard */
+.dashboardBody {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.dashboardMain {
+  flex-grow: 1;
+  padding-top: 110px;
+}
+
+.dashboardHeaderContainer {
+  background-color: white;
+  top: 108px;
+  position: sticky;
+  z-index: 90;
+  padding: 1.5em 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75em;
+}
+
+.newFileFolderBtnsGroup {
+  display: flex;
+  gap: 1em;
+}
+
+.uploadBtn,
+.newFolderBtn,
+.fileManagerBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.25em 0.5em;
+  border-radius: 8px;
+}
+
+.uploadBtn {
+  background-color: var(--secondary-color);
+  color: white;
+}
+
+/* ios default reset */
+.uploadBtn:visited {
+  color: white;
+}
+
+.newFolderBtn {
+  background-color: var(--base-color-lightest);
+  border: 1px solid var(--base-color-lighter);
+  color: var(--main-color);
+}
+
+.uploadBtn > svg,
+.newFolderBtn > svg,
+.fileManagerBtn > svg {
+  width: 20px;
+  height: auto;
+}
+
+.uploadBtn > svg {
+  stroke: white;
+}
+
+.newFolderBtn > svg {
+  stroke: var(--main-color);
+}
+
+.fileManagerBtnsGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+  margin-top: 1rem;
+}
+
+.fileManagerFormGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.deleteSelectBtn {
+  width: auto;
+  align-self: end;
+}
+
+.fileManagerBtn {
+  font-size: 0.875rem;
+  background-color: var(--base-color-lightest);
+  border: 1px solid var(--base-color-lighter);
+  color: var(--main-color);
+}
+
+.dashboardMain .dashboardFilesList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1em;
+}
+
+.dashboardMain .dashboardFilesList > li {
+  margin-top: 1em;
+}
+
+.dashboardMain .dashboardFilesList input[type='checkbox'] {
+  flex: 0 0 auto;
+  margin-top: 0.25em;
+}
+
+.dashboardMain .dashboardFilesListLink {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.dashboardMain .dashboardFilesListFrame {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 5px;
+  width: 100%;
+  background-color: var(--base-color-lighter);
+}
+
+.dashboardMain .dashboardFilesListFrame > svg {
+  width: 100%;
+  height: 100%;
+  stroke: var(--base-color);
+}
+
+/* .dashboardMain .dashboardFilesListFrame > img,
+.dashboardMain .dashboardFilesListFrame > embed {
+  display: block;
+}
+
+.dashboardMain .dashboardFilesListFrame > embed {
+  pointer-events: none;
+} */
+
+.dashboardMain .dashboardFilesListTitle {
+  min-width: 0; /* for the descendant h3 ellipsis effect   */
+}
+
+.dashboardMain .dashboardFilesListTitle > h3 {
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-top: 0.5em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* folders */
+.foldersList {
+  padding-top: 1.5em;
+  padding-bottom: 2.25em;
+  display: grid;
+  gap: 0.75em;
+  width: 100%;
+  grid-template-columns: minmax(
+    0,
+    1fr
+  ); /*  for descendant h3 ellipsis effect min has to be "0" */
+}
+
+.folderContainer {
+  background-color: var(--base-color-lighter);
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5em;
+  border-radius: 5px;
+  gap: 1em;
+}
+
+.folderTitle,
+.folderManagerGroup {
+  display: flex;
+  align-items: center;
+}
+
+.folderTitle {
+  flex-grow: 1;
+  min-width: 0; /* for the descendant h3 ellipsis effect in flex and grid */
+}
+
+.folderTitle > svg {
+  flex: 0 0 auto; /* within .folderTitle   */
+  width: 28px;
+  height: auto;
+  stroke: none;
+  fill: var(--base-color);
+}
+
+.folderTitle > a {
+  flex: 1 1 auto; /* within .folderTitle   */
+  min-width: 0; /* for the descendant h3 ellipsis effect in flex and grid */
+}
+
+.folderTitle h3 {
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin: 0;
+  padding-left: 0.5em;
+
+  /* these are for ellipsis effect */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.folderManagerGroup > form {
+  margin-left: 0.75em;
+}
+
+.folderManagerGroup svg {
+  stroke: var(--secondary-color);
+  width: 20px;
+  height: auto;
+}
+
+.folderManagerGroup > a,
+.folderManagerGroup > form {
+  border-radius: 25px;
+  padding: 0.25em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* formFileUpload */
+.fileManagerFormContainer {
+  margin: 0 auto;
+}
+
+.fileManagerFormHeadingGroup {
+  padding-top: 116px;
+  margin-top: 1em;
+  margin-bottom: 0.75em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fileManagerFormMessage {
+  margin-left: 1em;
+}
+
+/* formLogIn and formSignUp */
+.authPageBody {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+}
+
+.authFormHeading {
+  margin-top: 2em;
+}
+
+.authAlertMsgContainer {
+  padding-top: 1em;
+  margin: auto;
+  color: var(--alert-color);
+  width: 80%;
+}
+
+/* folderContents */
+.stickyHeading {
+  padding-bottom: 1.5em;
+  background-color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  padding: 1em;
+}
+
+.folderContentsHeadingGroup {
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.folderContentsMain .folderContentsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-items: stretch;
+  gap: 1.5em;
+}
+
+.folderContentsMain .folderContentsItem {
+  width: 100%;
+  min-width: 0;
+}
+
+.folderContentsMain .folderContentsItem > a {
+  width: 100%;
+  display: block;
+  margin-bottom: 0.25em;
+}
+
+.folderContentsMain .folderContentsItemFrame {
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 5px;
+  background-color: var(--base-color-lighter);
+}
+
+.folderContentsMain .folderContentsItemFrame > svg {
+  width: 100%;
+  height: 100%;
+  stroke: var(--base-color);
+}
+
+.folderContentsMain .folderContentsItemTitleGroup {
+  display: flex;
+  min-width: 0;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.folderContentsMain .folderContentsItemTitleGroup > h3 {
+  font-weight: 500;
+  min-width: 0;
+  flex: 1 1 auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-left: 0.25em;
+}
+
+.folderContentsMain .folderContentsItemTitleGroup > form {
+  flex: 0 0 auto;
+  display: inline-flex;
+}
+
+.folderContentsMain .removeFileBtn {
+  padding: 10px;
+}
+
+.fileDetailsHeadingGroup {
+  margin: 2em 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fileDetailsContainer {
+  margin: 4em 0;
+}
+
+.fileDetailsContainer > object > p {
+  padding-top: 3em;
+  text-align: center;
+  color: var(--text-muted-color);
+  font-size: 0.75rem;
+}
+
+.fileDetailsFileFrame {
+  aspect-ratio: 1 / 1;
+  width: 30%;
+  margin: 0 auto;
+}
+
+.fileDetailsFileFrame > svg {
+  width: 100%;
+  height: 100%;
+  stroke: var(--base-color);
+}
+/* .fileDetailsFileFrame {
+  min-height: 0;
+} */
+
+.fileDetailsGroup {
+  margin: 0 auto;
+  text-align: center;
+}
+
+.fileDetailsList {
+  width: fit-content;
+  margin: 0 auto;
+  font-size: 0.75rem;
+  text-align: left;
+  padding: 2.5em 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.btnDownload {
+  display: flex;
+  margin: 0 auto;
+  gap: 0.5em;
+  background-color: var(--main-color-light);
+  justify-content: center;
+  padding: 0.5em;
+  border-radius: 25px;
+  width: 40%;
+  min-width: 140px;
+}
+
+@media (min-width: 451px) {
+  .container {
+    max-width: 1000px;
+  }
+
+  .headerGroup {
+    width: 80%;
+    max-width: 1000px;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .fileManagerFormSpacer {
+    padding: 1.5em;
+  }
+
+  /* dashboard */
+  .dashboardMain {
+    padding-top: 66px;
+  }
+
+  .dashboardHeaderContainer {
+    top: 65px;
+  }
+
+  .dashboardMain .dashboardFilesList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* formFileUpload */
+  .fileManagerFormHeadingGroup {
+    padding-top: 68px;
+    margin-top: 2em;
+    justify-content: space-around;
+  }
+
+  .fileManagerFormMessage {
+    text-align: center;
+    margin-left: 0;
+    margin-top: 2em;
+  }
+
+  /* sign up and log in page */
+  .formContainer {
+    width: 50%;
+    min-width: 300px;
+  }
+
+  /* folderContents */
+  .folderContentsMain .folderContentsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* fileDetails */
+  .fileDetailsFileFrame {
+    max-width: 225px;
+    width: 50%;
+  }
+  .fileDetailsList {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 771px) {
+  /* dashboard */
+  .dashboardHeaderContainer {
+    flex-direction: row;
+    align-items: start;
+    justify-content: space-between;
+  }
+
+  .fileManagerBtnsGroup {
+    margin-top: 0;
+  }
+
+  .foldersList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboardMain .dashboardFilesList {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .dashboardMain .dashboardFilesList > li {
+    gap: 0.25em;
+  }
+
+  /* sign up and log in page */
+  .authPageContainerLarge {
+    display: flex;
+    justify-content: center;
+    gap: 2em;
+  }
+
+  .authFormHeading {
+    margin-top: 0;
+  }
+
+  .decorativeSvgContainer {
+    align-self: center;
+  }
+
+  .decorativeSvg {
+    width: 100%;
+    max-width: 500px;
+    opacity: 0.85;
+  }
+
+  .decorativeSvg {
+    width: 100%;
+    opacity: 0.85;
+  }
+
+  /* folderContents */
+  .folderContentsMain .folderContentsGrid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
