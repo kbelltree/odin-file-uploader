@@ -1,4 +1,7 @@
-require('dotenv').config();
+if (process.env.NODE_ENV !== 'production') {
+  require('dotenv').config();
+}
+
 const express = require('express');
 const path = require('node:path');
 const expressSession = require('express-session');
@@ -13,11 +16,6 @@ const uploadRouter = require('./routes/upload');
 const folderRouter = require('./routes/folder');
 const methodOverride = require('method-override');
 const helmet = require('helmet');
-
-// Comment this out on development and production simulation phase
-// if (process.env.NODE_ENV !== 'production') {
-//   require('dotenv').config();
-// }
 
 const app = express();
 
